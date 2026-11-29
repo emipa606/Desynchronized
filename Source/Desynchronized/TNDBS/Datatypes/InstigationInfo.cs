@@ -17,7 +17,7 @@ public class InstigationInfo : IExposable
     {
     }
 
-    private InstigationInfo(Faction instigFaction = null, Pawn instigPawn = null)
+    private InstigationInfo(Faction instigFaction, Pawn instigPawn)
     {
         instigatingFaction = instigFaction;
         instigator = instigPawn;
@@ -90,7 +90,7 @@ public class InstigationInfo : IExposable
 
     public static explicit operator InstigationInfo(Faction faction)
     {
-        return new InstigationInfo(faction);
+        return new InstigationInfo(faction, null);
     }
 
     public static explicit operator InstigationInfo(Pawn pawn)

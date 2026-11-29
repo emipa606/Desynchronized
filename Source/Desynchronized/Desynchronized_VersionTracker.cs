@@ -14,18 +14,23 @@ public class Desynchronized_VersionTracker : UtilityWorldObject
     public override void PostAdd()
     {
         base.PostAdd();
-        versionOfMod = typeof(DesynchronizedMain).Assembly.GetName().Version.ToString();
+        versionOfMod = typeof(DesynchronizedMain).Assembly.GetName().Version?.ToString();
     }
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref versionOfMod, "versionOfMod");
+        if (versionOfMod == null)
+        {
+            return;
+        }
+
         var versionWithinSaveFile = new Version(versionOfMod);
 
         if (Scribe.mode == LoadSaveMode.LoadingVars)
         {
-            versionOfMod ??= typeof(DesynchronizedMain).Assembly.GetName().Version.ToString();
+            versionOfMod ??= typeof(DesynchronizedMain).Assembly.GetName().Version?.ToString();
         }
 
         // Sanity check; only do this after the vars are loaded.

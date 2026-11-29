@@ -1,4 +1,5 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using Desynchronized.TNDBS;
 using RimWorld;
 using Verse;
 
@@ -8,7 +9,7 @@ namespace Desynchronized.Handlers;
 ///     You must signal this class before instructing it to handle the kidnap event so that the correct response can be
 ///     given.
 /// </summary>
-public class Handler_PawnKidnapped
+public static class Handler_PawnKidnapped
 {
     private static Map mapOfOccurence;
     private static Faction kidnappingFaction;
@@ -26,6 +27,7 @@ public class Handler_PawnKidnapped
         flagIsDuringOffensiveBattle = false;
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public static void HandlePawnKidnapped(Pawn victim, Pawn kidnapper)
     {
         // mapOfOccurence should already have been determined before calling this.
@@ -55,25 +57,13 @@ public class Handler_PawnKidnapped
         }
     }
 
-    private static void SendOutNotificationLetter(Pawn victim)
-    {
-        DesynchronizedMain.LogError(
-            "Called SendOutNotificationLetter(Pawn) to give out \"Pawn Kidnapped\" letters, which should not happen due to v1.1's own letters.");
-
-        string letterLabel = "Kidnapped".Translate() + ": " + victim.LabelShortCap;
-        var letterContent = string.Empty;
-        letterContent += "PawnKidnapped".Translate(victim.LabelShort.CapitalizeFirst(),
-            kidnappingFaction.def.pawnsPlural, kidnappingFaction.Name, victim.Named("PAWN"));
-
-        Find.LetterStack.ReceiveLetter(letterLabel, letterContent, LetterDefOf.NegativeEvent, LookTargets.Invalid);
-    }
-
     /// <summary>
     ///     Generate a TaleNews for everybody.
     ///     I have no better idea right now, so this would have to suffice.
     /// </summary>
     /// <param name="victim"></param>
     /// <param name="kidnapper"></param>
+    [Obsolete("Try to leave HugsLib")]
     private static void GenerateAndProcessNews(Pawn victim, Pawn kidnapper)
     {
         // Confirm instigator, hence the TaleNews to be transmitted
@@ -84,8 +74,6 @@ public class Handler_PawnKidnapped
         // Distribute news; quite standard procedure
         foreach (var other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
         {
-            // DesynchronizedMain.LogError("Parsing " + other.Name + "; he is in map " + other.MapHeld);
-
             // No special thoughts for victims for now
             if (other == victim)
             {

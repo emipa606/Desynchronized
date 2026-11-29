@@ -1,4 +1,5 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using Desynchronized.TNDBS;
 using HarmonyLib;
 using Verse;
 
@@ -8,7 +9,8 @@ namespace Desynchronized.Patches;
 ///     Prefix to catch the corpse location
 /// </summary>
 [HarmonyPatch(typeof(Corpse), nameof(Corpse.ButcherProducts), typeof(Pawn), typeof(float))]
-public class Corpse_ButcherProducts
+[Obsolete("Try to leave HugsLib")]
+public static class Corpse_ButcherProducts
 {
     private static Corpse corpse;
     public static IntVec3 corpseLocation;

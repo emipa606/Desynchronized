@@ -1,9 +1,11 @@
-﻿using Desynchronized.TNDBS.Datatypes;
+﻿using System;
+using Desynchronized.TNDBS.Datatypes;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.TNDBS;
 
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsPawnHarvested : TaleNewsNegativeIndividual
 {
     public TaleNewsPawnHarvested()

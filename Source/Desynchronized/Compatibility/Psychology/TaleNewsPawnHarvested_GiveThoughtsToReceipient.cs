@@ -1,4 +1,5 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using Desynchronized.TNDBS;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -6,6 +7,7 @@ using Verse;
 namespace Desynchronized.Compatibility.Psychology;
 
 [HarmonyPatch(typeof(TaleNewsPawnHarvested), "GiveThoughtsToReceipient", MethodType.Normal)]
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsPawnHarvested_GiveThoughtsToReceipient
 {
     public static bool Prepare()

@@ -1,4 +1,5 @@
-﻿using Desynchronized.TNDBS.Utilities;
+﻿using System;
+using Desynchronized.TNDBS.Utilities;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -6,8 +7,9 @@ using Verse;
 namespace Desynchronized.Patches.NewsTransmit;
 
 [HarmonyPatch(typeof(InteractionWorker), nameof(InteractionWorker.Interacted), MethodType.Normal)]
-public class InteractionWorker_Interacted
+public static class InteractionWorker_Interacted
 {
+    [Obsolete("Try to leave HugsLib")]
     public static void Postfix(InteractionWorker __instance, Pawn initiator, Pawn recipient)
     {
         switch (__instance)

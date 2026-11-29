@@ -9,6 +9,7 @@ using Verse;
 
 namespace Desynchronized.TNDBS;
 
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsPawnDied : TaleNewsNegativeIndividual
 {
     public enum DeathMethod

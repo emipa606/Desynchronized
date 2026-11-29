@@ -24,6 +24,7 @@ public abstract class TaleNews : IExposable
     {
     }
 
+    [Obsolete("Try to leave HugsLib")]
     protected TaleNews(LocationInfo info)
     {
         locationInfo = info;

@@ -8,7 +8,7 @@ public abstract class TaleNewsNeutralIndividual : TaleNews
 {
     private Pawn receiver;
 
-    public TaleNewsNeutralIndividual()
+    protected TaleNewsNeutralIndividual()
     {
     }
 

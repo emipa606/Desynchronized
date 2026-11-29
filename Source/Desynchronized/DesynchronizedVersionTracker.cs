@@ -20,7 +20,7 @@ public class DesynchronizedVersionTracker : UtilityWorldObject
     public override void PostAdd()
     {
         base.PostAdd();
-        versionOfMod = typeof(DesynchronizedMain).Assembly.GetName().Version.ToString();
+        versionOfMod = typeof(DesynchronizedMain).Assembly.GetName().Version?.ToString();
     }
 
     public override void ExposeData()
@@ -37,6 +37,6 @@ public class DesynchronizedVersionTracker : UtilityWorldObject
 
         // For some reason this value did not get included in the save-file.
         // Just making sure the string is stored properly, so it could be saved properly too.
-        versionOfMod ??= typeof(DesynchronizedMain).Assembly.GetName().Version.ToString();
+        versionOfMod ??= typeof(DesynchronizedMain).Assembly.GetName().Version?.ToString();
     }
 }

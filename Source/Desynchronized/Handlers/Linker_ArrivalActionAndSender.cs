@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using HugsLib.Utils;
 using RimWorld.Planet;
 using Verse;
 
 namespace Desynchronized.Handlers;
 
+[Obsolete("Try to leave HugsLib")]
 public class Linker_ArrivalActionAndSender : UtilityWorldObject
 {
     private Dictionary<TransportersArrivalAction_GiveGift, int> internalMapping;

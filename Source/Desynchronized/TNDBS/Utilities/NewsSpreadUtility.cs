@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Desynchronized.TNDBS.Extenders;
 using Verse;
 
 namespace Desynchronized.TNDBS.Utilities;
 
-public class NewsSpreadUtility
+public static class NewsSpreadUtility
 {
     public enum SpreadMode
     {
@@ -13,12 +14,14 @@ public class NewsSpreadUtility
         DISTINCT
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public static void SpreadNews(Pawn initiator, Pawn receiver, SpreadMode mode = SpreadMode.RANDOM)
     {
         var newsToSend = DetermineTaleNewsToTransmit(initiator, receiver, mode);
         AttemptToTransmitNews(receiver, newsToSend);
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static TaleNewsReference DetermineTaleNewsToTransmit(Pawn initiator, Pawn receiver, SpreadMode mode)
     {
         TaleNewsReference result;
@@ -39,6 +42,7 @@ public class NewsSpreadUtility
         return result;
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static void SelectNewsRandomly(Pawn initiator, out TaleNewsReference result)
     {
         // Is now weighted random.
@@ -59,9 +63,8 @@ public class NewsSpreadUtility
                 return;
             }
 
-            foreach (var reference in listInitiator)
+            foreach (var importanceScore in listInitiator.Select(r => r.NewsImportance))
             {
-                var importanceScore = reference.NewsImportance;
                 weights.Add(importanceScore);
                 weightSum += importanceScore;
             }
@@ -98,6 +101,7 @@ public class NewsSpreadUtility
         }
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static void SelectNewsDistinctly(Pawn initiator, Pawn receiver, out TaleNewsReference result)
     {
         var listInitiator = initiator.GetNewsKnowledgeTracker()?.AllNewsReferences_ReadOnlyList;
@@ -109,12 +113,10 @@ public class NewsSpreadUtility
         // Find out the contents of the distinct list
         if (listInitiator != null)
         {
-            foreach (var reference in listInitiator)
+            foreach (var reference in listInitiator.Where(reference =>
+                         listReceiver != null && !listReceiver.Contains(reference)))
             {
-                if (listReceiver != null && !listReceiver.Contains(reference))
-                {
-                    listDistinct.Add(reference);
-                }
+                listDistinct.Add(reference);
             }
         }
 
@@ -124,6 +126,7 @@ public class NewsSpreadUtility
             : listDistinct[(int)((uint)Rand.Int % listDistinct.Count)];
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static void AttemptToTransmitNews(Pawn receiver, TaleNewsReference news)
     {
         if (receiver == null)

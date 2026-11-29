@@ -21,8 +21,9 @@ public class Pawn_NewsKnowledgeTracker : IExposable
 
     public IEnumerable<TaleNewsReference> AllNewsReferences_ReadOnlyEnumerable => newsKnowledgeList.AsEnumerable();
 
-    public List<TaleNewsReference> AllNewsReferences_ReadOnlyList => [..newsKnowledgeList];
+    public List<TaleNewsReference> AllNewsReferences_ReadOnlyList => [.. newsKnowledgeList];
 
+    [Obsolete("Try to leave HugsLib")]
     public IEnumerable<TaleNewsReference> AllValidNewsReferences
     {
         get
@@ -76,6 +77,7 @@ public class Pawn_NewsKnowledgeTracker : IExposable
     ///     and activates it.
     /// </summary>
     /// <param name="news"></param>
+    [Obsolete("Try to leave HugsLib")]
     public void KnowNews(TaleNews news)
     {
         if (news == null)
@@ -109,6 +111,7 @@ public class Pawn_NewsKnowledgeTracker : IExposable
     ///     Forgets one known tale-news. Returns true if successfully forgetting one.
     /// </summary>
     /// <returns></returns>
+    [Obsolete("Try to leave HugsLib")]
     private bool ForgetOneRandom()
     {
         var listOfKnownNews = this.GetAllValidNonForgottenNewsReferences().ToList();
@@ -126,6 +129,7 @@ public class Pawn_NewsKnowledgeTracker : IExposable
     ///     Forgets a number of tale-news that this pawn knows.
     /// </summary>
     /// <param name="count"></param>
+    [Obsolete("Try to leave HugsLib")]
     public void ForgetRandomly(int count = 1)
     {
         if (count <= 0)
@@ -146,6 +150,7 @@ public class Pawn_NewsKnowledgeTracker : IExposable
         }
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public TaleNewsReference AttemptToObtainExistingReference(TaleNews news)
     {
         foreach (var reference in newsKnowledgeList)

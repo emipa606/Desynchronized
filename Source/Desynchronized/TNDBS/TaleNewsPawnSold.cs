@@ -1,9 +1,12 @@
-﻿using Desynchronized.TNDBS.Datatypes;
+﻿using System;
+using System.Linq;
+using Desynchronized.TNDBS.Datatypes;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.TNDBS;
 
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsPawnSold : TaleNewsNegativeIndividual
 {
     private Faction tradeDeal_OtherParty;
@@ -102,12 +105,10 @@ public class TaleNewsPawnSold : TaleNewsNegativeIndividual
         var relation = recipient.GetMostImportantRelation(PrimaryVictim);
         if (relation != null)
         {
-            foreach (var soldThought in relation.soldThoughts)
+            foreach (var soldThought in relation.soldThoughts.Where(st =>
+                         ThoughtUtility.CanGetThought(recipient, st, true)))
             {
-                if (ThoughtUtility.CanGetThought(recipient, soldThought, true))
-                {
-                    recipient.needs.mood.thoughts.memories.TryGainMemory(soldThought, Instigator);
-                }
+                recipient.needs.mood.thoughts.memories.TryGainMemory(soldThought, Instigator);
             }
         }
 

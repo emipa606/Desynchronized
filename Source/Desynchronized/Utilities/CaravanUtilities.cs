@@ -4,7 +4,7 @@ using Verse;
 
 namespace Desynchronized.Utilities;
 
-public class CaravanUtilities
+public static class CaravanUtilities
 {
     public static void ManipulateInteractionTargetsList(List<Pawn> original, Pawn self)
     {

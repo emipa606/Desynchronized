@@ -19,9 +19,9 @@ public class Dialog_NewsTrackerViewer : Window
 
     private readonly int ScrollerMargin = 16;
 
-    private readonly Pawn subjectPawn;
-
     private readonly int TopAreaHeight = 58;
+
+    private readonly Pawn subjectPawn;
 
     public List<TaleNewsReference> knownNews;
 
@@ -44,11 +44,11 @@ public class Dialog_NewsTrackerViewer : Window
         doCloseButton = true;
         preventCameraMotion = false;
         closeOnClickedOutside = true;
-        //absorbInputAroundWindow = true;
     }
 
     public override Vector2 InitialSize => new(800, UI.screenHeight - 100);
 
+    [Obsolete("Try to leave HugsLib")]
     public override void DoWindowContents(Rect inRect)
     {
         var mainAreaBegin = 0;
@@ -63,10 +63,6 @@ public class Dialog_NewsTrackerViewer : Window
         DrawRemainingRows(mainRect);
 
         GenUI.ResetLabelAlign();
-        /*
-        DesynchronizedMain.LogError("Rectangle is: " + inRect.ToString());
-        throw new NotImplementedException();
-        */
     }
 
     private void DrawToggleDisplayForgottenNews(ref int mainAreaBeginPos)
@@ -78,7 +74,6 @@ public class Dialog_NewsTrackerViewer : Window
 
         // Button for overall view: filter forgotten news?
         var buttonRect = new Rect(0, 0 + 2, 400, EntryHeight - 4);
-        // Rect rect4 = new Rect(x, rect.y + 2f, num2, rect.height - 4f);
         if (Widgets.ButtonText(buttonRect, "ForgottenNewsToggle".Translate()))
         {
             shouldDisplayForgottenNews = !shouldDisplayForgottenNews;
@@ -123,6 +118,7 @@ public class Dialog_NewsTrackerViewer : Window
         }
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private void DrawRemainingRows(Rect givenArea)
     {
         // Draw remaining rows
@@ -140,7 +136,7 @@ public class Dialog_NewsTrackerViewer : Window
         {
             // Viewing individual pawns
             taleNewsList =
-                [..subjectPawn.GetNewsKnowledgeTracker()?.GetAllValidNonForgottenNews()!];
+                [.. subjectPawn.GetNewsKnowledgeTracker()?.GetAllValidNonForgottenNews()!];
         }
 
         var newsCount = taleNewsList.Count;
@@ -191,6 +187,7 @@ public class Dialog_NewsTrackerViewer : Window
         GUI.color = Color.white;
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private void DrawRow(Rect givenArea, int index, TaleNews news)
     {
         // Determine if highlight is needed
@@ -256,6 +253,7 @@ public class Dialog_NewsTrackerViewer : Window
         // Probably don't need a header, quite self-explanatory.
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private void DrawNewsImportanceSpace(TaleNews news)
     {
         var boundingRect = new Rect(320, 0, 80, EntryHeight);
@@ -297,6 +295,7 @@ public class Dialog_NewsTrackerViewer : Window
         Widgets.Label(textRect, "TaleNewsDetails".Translate());
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private void DrawNewsDetails(TaleNews news)
     {
         var boundingRect = new Rect(400, 0, 400 - ScrollerMargin, EntryHeight);

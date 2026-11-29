@@ -45,7 +45,6 @@ public class PawnColumnWorker_NewsKnowledgeButton : PawnColumnWorker
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
         var buttonRect = new Rect(rect.x, rect.y + 2, RecommendedWidth, rect.height - 4);
-        // Rect rect4 = new Rect(x, rect.y + 2f, num2, rect.height - 4f);
         if (Widgets.ButtonText(buttonRect, "WhatDoesThisPawnKnow".Translate()))
         {
             Find.WindowStack.Add(new Dialog_NewsTrackerViewer(pawn));

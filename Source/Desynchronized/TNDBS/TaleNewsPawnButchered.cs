@@ -1,10 +1,12 @@
-﻿using Desynchronized.Patches;
+﻿using System;
+using Desynchronized.Patches;
 using Desynchronized.TNDBS.Datatypes;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.TNDBS;
 
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsPawnButchered : TaleNewsNegativeIndividual
 {
     public TaleNewsPawnButchered()

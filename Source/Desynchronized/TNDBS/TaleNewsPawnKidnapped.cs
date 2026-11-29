@@ -100,8 +100,6 @@ public class TaleNewsPawnKidnapped : TaleNewsNegativeIndividual
         {
             new IndividualThoughtToAdd(genderSpecificLostThought, recipient, KidnapVictim).Add();
         }
-
-        // TODO
     }
 
     public override float CalculateNewsImportanceForPawn(Pawn pawn, TaleNewsReference reference)

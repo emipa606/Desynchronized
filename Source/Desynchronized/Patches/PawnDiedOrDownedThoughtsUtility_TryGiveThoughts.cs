@@ -11,8 +11,9 @@ namespace Desynchronized.Patches;
 /// </summary>
 [HarmonyPatch(typeof(PawnDiedOrDownedThoughtsUtility), nameof(PawnDiedOrDownedThoughtsUtility.TryGiveThoughts),
     typeof(Pawn), typeof(DamageInfo), typeof(PawnDiedOrDownedThoughtsKind))]
-public class PawnDiedOrDownedThoughtsUtility_TryGiveThoughts
+public static class PawnDiedOrDownedThoughtsUtility_TryGiveThoughts
 {
+    [Obsolete("Try to leave HugsLib")]
     public static bool Prefix(Pawn victim, PawnDiedOrDownedThoughtsKind thoughtsKind)
     {
         try
@@ -29,7 +30,6 @@ public class PawnDiedOrDownedThoughtsUtility_TryGiveThoughts
                         // Let's see if this works; I hope it does.
                         // It works.
                         // Refer to PostFix_Pawn_Kill
-                        // Handler_PawnDied.HandlePawnDied(victim, dinfo);
                         return false;
                     case PawnDiedOrDownedThoughtsKind.BanishedToDie:
                         Handler_PawnBanished.HandlePawnBanished(victim, true);

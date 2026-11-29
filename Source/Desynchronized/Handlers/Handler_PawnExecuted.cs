@@ -1,17 +1,20 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using System.Linq;
+using Desynchronized.TNDBS;
 using Desynchronized.TNDBS.Datatypes;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.Handlers;
 
-public class Handler_PawnExecuted
+public static class Handler_PawnExecuted
 {
     /// <summary>
     ///     Handles a pawn execution event.
     /// </summary>
     /// <param name="victim"></param>
     /// <param name="brutality"></param>
+    [Obsolete("Try to leave HugsLib")]
     public static void HandlePawnExecuted(Pawn victim, DeathBrutality brutality)
     {
         SendOutNotificationLetter(victim);
@@ -20,25 +23,20 @@ public class Handler_PawnExecuted
 
     private static void SendOutNotificationLetter(Pawn victim)
     {
-        // string letterLabel = "Kidnapped".Translate() + ": " + victim.LabelShortCap;
-        // string letterContent = string.Empty;
-        // letterContent += "PawnKidnapped".Translate(victim.LabelShort.CapitalizeFirst(), kidnapper.Faction.def.pawnsPlural, kidnapper.Faction.Name, victim.Named("PAWN"));
-
         Find.LetterStack.ReceiveLetter("Colonist/Guest executed",
             $"Colonist/Guest was executed. Name of Pawn: {victim.Name}", LetterDefOf.NegativeEvent, victim);
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static void GenerateAndProcessNews(Pawn victim, DeathBrutality brutality)
     {
-        //TaleNewsPawnDied executionNews = TaleNewsPawnDied.GenerateAsExecution(victim, brutality);
         var executionNews = new TaleNewsPawnDied(victim, brutality);
 
-        foreach (var other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonistsAndPrisoners)
+        foreach (var other in
+                 PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonistsAndPrisoners.Where(other =>
+                     other.IsNearEnough(victim)))
         {
-            if (other.IsNearEnough(victim))
-            {
-                other.GetNewsKnowledgeTracker()?.KnowNews(executionNews);
-            }
+            other.GetNewsKnowledgeTracker()?.KnowNews(executionNews);
         }
     }
 }

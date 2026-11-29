@@ -10,7 +10,7 @@ public abstract class TaleNewsNegativeIndividual : TaleNews
     private InstigationInfo instigatorInfo;
     private Pawn primaryVictim;
 
-    public TaleNewsNegativeIndividual()
+    protected TaleNewsNegativeIndividual()
     {
     }
 
@@ -26,7 +26,7 @@ public abstract class TaleNewsNegativeIndividual : TaleNews
     protected InstigationInfo InstigationDetails
     {
         get => instigatorInfo;
-        set => instigatorInfo = value;
+        init => instigatorInfo = value;
     }
 
     /// <summary>

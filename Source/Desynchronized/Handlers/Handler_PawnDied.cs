@@ -1,14 +1,17 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using System.Linq;
+using Desynchronized.TNDBS;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.Handlers;
 
-public class Handler_PawnDied
+public static class Handler_PawnDied
 {
     /// <summary>
     ///     Handles a pawn death situation.
     /// </summary>
+    [Obsolete("Try to leave HugsLib")]
     public static void HandlePawnDied(Pawn victim, DamageInfo? killingBlow, Hediff culpritHediff)
     {
         GenerateAndProcessNews(victim, killingBlow, culpritHediff);
@@ -20,19 +23,17 @@ public class Handler_PawnDied
     /// <param name="victim"></param>
     /// <param name="dinfo"></param>
     /// <param name="culpritHediff"></param>
+    [Obsolete("Try to leave HugsLib")]
     private static void GenerateAndProcessNews(Pawn victim, DamageInfo? dinfo, Hediff culpritHediff)
     {
         // Generate one.
-        //TaleNewsPawnDied taleNews = TaleNewsPawnDied.GenerateGenerally(victim, dinfo, culpritHediff);
         var taleNews = new TaleNewsPawnDied(victim, dinfo, culpritHediff);
 
         // Distribute news.
-        foreach (var other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
+        foreach (var other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.Where(other =>
+                     other.IsNearEnough(victim)))
         {
-            if (other.IsNearEnough(victim))
-            {
-                other.GetNewsKnowledgeTracker()?.KnowNews(taleNews);
-            }
+            other.GetNewsKnowledgeTracker()?.KnowNews(taleNews);
         }
     }
 }

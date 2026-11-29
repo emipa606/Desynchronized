@@ -1,4 +1,5 @@
-﻿using Desynchronized.Handlers;
+﻿using System;
+using Desynchronized.Handlers;
 using Desynchronized.TNDBS.Datatypes;
 using HarmonyLib;
 using RimWorld;
@@ -7,8 +8,9 @@ using Verse;
 namespace Desynchronized.Patches.News_Execution;
 
 [HarmonyPatch(typeof(ThoughtUtility), nameof(ThoughtUtility.GiveThoughtsForPawnExecuted), MethodType.Normal)]
-public class ThoughtUtility_GiveThoughtsForPawnExecuted
+public static class ThoughtUtility_GiveThoughtsForPawnExecuted
 {
+    [Obsolete("Try to leave HugsLib")]
     public static bool Prefix(Pawn victim, PawnExecutionKind kind)
     {
         if (!victim.RaceProps.Humanlike)

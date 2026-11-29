@@ -6,7 +6,7 @@ namespace Desynchronized;
 /// <summary>
 ///     This is, without doubt, the most pointless class I have ever made.
 ///     <para />
-///     Context: Vanilla HediffDefOf does not contain a def for Alzheimers.
+///     Context: Vanilla HediffDefOf does not contain a def for Alzheimer's.
 /// </summary>
 [DefOf]
 public static class Vanilla_HediffDefOf

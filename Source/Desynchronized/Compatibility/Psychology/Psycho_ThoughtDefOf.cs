@@ -3,7 +3,7 @@ using Verse;
 
 namespace Desynchronized.Compatibility.Psychology;
 
-public class Psycho_ThoughtDefOf
+public static class Psycho_ThoughtDefOf
 {
     // Using DefDatabase instead of the DefOf annotation to allow for silent errors.
     public static readonly ThoughtDef KnowColonistDiedBleedingHeart =

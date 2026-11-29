@@ -1,12 +1,15 @@
-﻿using Desynchronized.TNDBS;
+﻿using System;
+using System.Linq;
+using Desynchronized.TNDBS;
 using Desynchronized.TNDBS.Datatypes;
 using RimWorld;
 using Verse;
 
 namespace Desynchronized.Handlers;
 
-public class Handler_PawnSold
+public static class Handler_PawnSold
 {
+    [Obsolete("Try to leave HugsLib")]
     public static void HandlePawnSold_ByTrade(Pawn victim, Pawn negotiator)
     {
         var news = new TaleNewsPawnSold(victim, (InstigationInfo)negotiator);
@@ -14,6 +17,7 @@ public class Handler_PawnSold
         DistributeNews(victim, news);
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public static void HandlePawnSold_ByGiftingViaPods(Pawn victim, Map mapOfSender)
     {
         var news = new TaleNewsPawnSold(victim);
@@ -23,12 +27,6 @@ public class Handler_PawnSold
 
     private static void SendOutNotificationLetter(Pawn victim)
     {
-        /*
-        string letterLabel = "Kidnapped".Translate() + ": " + victim.LabelShortCap;
-        string letterContent = string.Empty;
-        letterContent += "PawnKidnapped".Translate(victim.LabelShort.CapitalizeFirst(), kidnapper.Faction.def.pawnsPlural, kidnapper.Faction.Name, victim.Named("PAWN"));
-        */
-
         // It is a bit difficult; we need to determine to what extent our letters should cover.
         // Right now, I have thought that Bonded Sold and Prisoner Sold would work well.
 
@@ -42,14 +40,14 @@ public class Handler_PawnSold
     /// </summary>
     /// <param name="victim"></param>
     /// <param name="salesNews">The TaleNews object for this sales.</param>
+    [Obsolete("Try to leave HugsLib")]
     private static void DistributeNews(Pawn victim, TaleNewsPawnSold salesNews)
     {
-        foreach (var other in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonistsAndPrisoners)
+        foreach (var other in
+                 PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonistsAndPrisoners.Where(other =>
+                     other.IsNearEnough(victim)))
         {
-            if (other.IsNearEnough(victim))
-            {
-                other.GetNewsKnowledgeTracker()?.KnowNews(salesNews);
-            }
+            other.GetNewsKnowledgeTracker()?.KnowNews(salesNews);
         }
     }
 }

@@ -6,7 +6,7 @@ namespace Desynchronized.TNDBS;
 [Obsolete("Obsolete")]
 public class TaleNewsColonyEstablished : TaleNewsNeutralIndividual
 {
-    public override float CalculateNewsImportanceForPawn(Pawn pawn, TaleNewsReference refernce)
+    public override float CalculateNewsImportanceForPawn(Pawn pawn, TaleNewsReference reference)
     {
         throw new NotImplementedException();
     }

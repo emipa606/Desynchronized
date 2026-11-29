@@ -7,7 +7,7 @@ using RimWorld;
 namespace Desynchronized.Patches.NewsTransmit;
 
 [HarmonyPatch(typeof(Pawn_InteractionsTracker), "TryInteractRandomly", MethodType.Normal)]
-public class Pawn_InteractionsTracker_TryInteractRandomly
+public static class Pawn_InteractionsTracker_TryInteractRandomly
 {
     /// <summary>
     ///     v2.0.0 devnote: consider patching CanInteractNowWith instead, and use a postfix instead.

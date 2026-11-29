@@ -11,8 +11,9 @@ namespace Desynchronized.Patches;
 /// </summary>
 [HarmonyPatch(typeof(MemoryThoughtHandler), nameof(MemoryThoughtHandler.TryGainMemory), typeof(ThoughtDef),
     typeof(Pawn), typeof(Precept))]
-public class MemoryThoughtHandler_TryGainMemory
+public static class MemoryThoughtHandler_TryGainMemory
 {
+    [Obsolete("Try to leave HugsLib")]
     public static bool Prefix(ThoughtDef def, ref MemoryThoughtHandler __instance)
     {
         if (Corpse_ButcherProducts.overrideValue)

@@ -26,8 +26,8 @@ public class DesynchronizedMain : ModBase
 
     public override string ModIdentifier => MODID;
 
-    public static TaleNewsDatabase TaleNewsDatabaseSystem { get; private set; }
-    public static Linker_ArrivalActionAndSender ArrivalActionAndSenderLinker { get; private set; }
+    [Obsolete("Try to leave HugsLib")] public static TaleNewsDatabase TaleNewsDatabaseSystem { get; private set; }
+    [Obsolete("Try to leave HugsLib")] public static Linker_ArrivalActionAndSender ArrivalActionAndSenderLinker { get; private set; }
 
     [Obsolete("Obsolete, depends on HugsLib")]
     private static DesynchronizedVersionTracker DesynchronizedVersionTracker { get; set; }
@@ -42,6 +42,7 @@ public class DesynchronizedMain : ModBase
     public static bool NewsBehaviour_OnlySpreadInSameRoom => SettingHandle_OnlySpreadInSameRoom.Value;
     private static bool ModBehaviour_VerboseLogging => SettingHandle_VerboseLogging.Value;
 
+    [Obsolete("Try to leave HugsLib")]
     public override void WorldLoaded()
     {
         TaleNewsDatabaseSystem = UtilityWorldObjectManager.GetUtilityWorldObject<TaleNewsDatabase>();

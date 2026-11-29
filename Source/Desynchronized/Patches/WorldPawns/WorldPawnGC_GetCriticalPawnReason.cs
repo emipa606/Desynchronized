@@ -1,12 +1,14 @@
-﻿using HarmonyLib;
+﻿using System;
+using HarmonyLib;
 using RimWorld.Planet;
 using Verse;
 
 namespace Desynchronized.Patches.WorldPawns;
 
 [HarmonyPatch(typeof(WorldPawnGC), "GetCriticalPawnReason", MethodType.Normal)]
-public class WorldPawnGC_GetCriticalPawnReason
+public static class WorldPawnGC_GetCriticalPawnReason
 {
+    [Obsolete("Try to leave HugsLib")]
     public static void Postfix(Pawn pawn, ref string __result)
     {
         if (__result == null && pawn != null &&

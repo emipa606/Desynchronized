@@ -62,6 +62,7 @@ public class TaleNewsReference : IExposable
     /// <summary>
     ///     Retrieves the TaleNews referenced by this TNRef object.
     /// </summary>
+    [Obsolete("Try to leave HugsLib")]
     public TaleNews ReferencedTaleNews => DesynchronizedMain.TaleNewsDatabaseSystem?[uidOfReferencedTaleNews];
 
     /// <summary>
@@ -78,6 +79,7 @@ public class TaleNewsReference : IExposable
     /// </summary>
     public int TickReceived => tickReceived;
 
+    [Obsolete("Try to leave HugsLib")]
     public bool ReferenceIsValid
     {
         get
@@ -101,6 +103,7 @@ public class TaleNewsReference : IExposable
     /// <summary>
     ///     Returns true if no pawn ever remembers about the news.
     /// </summary>
+    [Obsolete("Try to leave HugsLib")]
     public bool NewsIsGloballyForgotten => ReferencedTaleNews.PermanentlyForgotten;
 
     public bool IsShockingNews => newsIsShocking;
@@ -114,6 +117,7 @@ public class TaleNewsReference : IExposable
         Scribe_Deep.Look(ref newsImportance, "newsImportance");
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public override string ToString()
     {
         return IsDefaultReference()
@@ -151,6 +155,7 @@ public class TaleNewsReference : IExposable
     ///     Returns true if this tale-news reference is a Default Reference.
     /// </summary>
     /// <returns></returns>
+    [Obsolete("Try to leave HugsLib")]
     public bool IsDefaultReference()
     {
         return ReferencedTaleNews is DefaultTaleNews;
@@ -161,6 +166,7 @@ public class TaleNewsReference : IExposable
     ///     <para />
     ///     Will do nothing if the news has already been activated before.
     /// </summary>
+    [Obsolete("Try to leave HugsLib")]
     public void ActivateNews()
     {
         if (hasBeenActivated)
@@ -178,7 +184,7 @@ public class TaleNewsReference : IExposable
     /// <summary>
     ///     The subject forgets about the news. May be able to regain memory by being reminded, but that's another story.
     ///     <para />
-    ///     May also be used by Alzheimers.
+    ///     May also be used by Alzheimer's.
     /// </summary>
     public void Forget()
     {
@@ -190,6 +196,7 @@ public class TaleNewsReference : IExposable
         newsIsShocking = true;
     }
 
+    [Obsolete("Try to leave HugsLib")]
     internal void SelfVerify()
     {
         // No need to initialize newsImportance; as a struct, when it exists, it is already initialized.
@@ -203,6 +210,7 @@ public class TaleNewsReference : IExposable
     ///     Calculates and updates the news importance. If the importance score is low enough, the news is forgotten.
     /// </summary>
     /// <param name="forceRecheck"></param>
+    [Obsolete("Try to leave HugsLib")]
     public void UpdateNewsImportance(bool forceRecheck = false)
     {
         if (!forceRecheck && NewsIsLocallyForgotten)

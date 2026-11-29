@@ -1,4 +1,5 @@
-﻿using Desynchronized.Patches;
+﻿using System;
+using Desynchronized.Patches;
 using Desynchronized.TNDBS;
 using RimWorld;
 using RimWorld.Planet;
@@ -98,6 +99,7 @@ public static class GeneralExtensionHelper
         return self.RelationKindWith(other) == FactionRelationKind.Ally;
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public static bool IsNearEnough(this Pawn subject, Pawn other = null)
     {
         var subjectMap = subject.MapHeld;
@@ -219,9 +221,10 @@ public static class GeneralExtensionHelper
              * given a sufficiently-high iterations parameter.
              * And suprisingly, the resulting formula is quite simple.
              */
-            return 1 - Mathf.Pow(1 - GetBaseNewsSpreadChance(subject), iterations);
+            return 1 - Mathf.Pow(1 - subject.GetBaseNewsSpreadChance(), iterations);
         }
 
+        [Obsolete("Try to leave HugsLib")]
         public Pawn_NewsKnowledgeTracker GetNewsKnowledgeTracker()
         {
             if (subject == null)

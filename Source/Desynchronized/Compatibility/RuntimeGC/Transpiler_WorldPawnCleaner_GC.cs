@@ -11,7 +11,7 @@ namespace Desynchronized.Compatibility.RuntimeGC;
 ///     Uses dynamic targetting to ensure better compatibility.
 /// </summary>
 [HarmonyPatch]
-public class Transpiler_WorldPawnCleaner_GC
+public static class Transpiler_WorldPawnCleaner_GC
 {
     private static bool PresenceOfRuntimeGC =>
         LoadedModManager.RunningMods.Any(pack => pack.Name.Contains("RuntimeGC"));

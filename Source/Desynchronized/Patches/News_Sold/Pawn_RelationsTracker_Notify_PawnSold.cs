@@ -1,4 +1,5 @@
-﻿using Desynchronized.Handlers;
+﻿using System;
+using Desynchronized.Handlers;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -9,8 +10,9 @@ namespace Desynchronized.Patches.News_Sold;
 ///     Patches for the case when the player sells a Prisoner
 /// </summary>
 [HarmonyPatch(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.Notify_PawnSold), MethodType.Normal)]
-public class Pawn_RelationsTracker_Notify_PawnSold
+public static class Pawn_RelationsTracker_Notify_PawnSold
 {
+    [Obsolete("Try to leave HugsLib")]
     public static bool Prefix(Pawn_RelationsTracker __instance, Pawn playerNegotiator)
     {
         foreach (var potential in Find.WorldPawns.AllPawnsAlive)

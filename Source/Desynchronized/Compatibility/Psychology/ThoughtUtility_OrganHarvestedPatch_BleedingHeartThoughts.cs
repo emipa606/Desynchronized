@@ -4,7 +4,7 @@ using HarmonyLib;
 namespace Desynchronized.Compatibility.Psychology;
 
 [HarmonyPatch]
-public class ThoughtUtility_OrganHarvestedPatch_BleedingHeartThoughts
+public static class ThoughtUtility_OrganHarvestedPatch_BleedingHeartThoughts
 {
     public static MethodBase TargetMethod()
     {

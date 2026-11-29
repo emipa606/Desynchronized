@@ -5,14 +5,14 @@ using Verse;
 
 namespace Desynchronized.Handlers;
 
-public class HandlerUtility
+public static class HandlerUtility
 {
     /// <summary>
     ///     If subject is in an active map, returns all Colonists in the map. If subject is in a caravan, return all Colonist
     ///     caravan members.
     /// </summary>
     /// <returns></returns>
-    public static IEnumerable<Pawn> GetNewsCandidatesForNewsInvolvingPawn_ColonistsOnly(Pawn subject)
+    private static IEnumerable<Pawn> GetNewsCandidatesForNewsInvolvingPawn_ColonistsOnly(Pawn subject)
     {
         if (subject.MapHeld != null)
         {

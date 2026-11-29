@@ -11,7 +11,7 @@ namespace Desynchronized.TNDBS;
 ///     The namespace name "TNDBS" is derived from the name of this class:
 ///     Tale-News-Data-Base-System.
 /// </summary>
-[Obsolete("Obsolete")]
+[Obsolete("Try to leave HugsLib")]
 public class TaleNewsDatabase : UtilityWorldObject
 {
     /// <summary>
@@ -98,11 +98,6 @@ public class TaleNewsDatabase : UtilityWorldObject
     public override void ExposeData()
     {
         base.ExposeData();
-        if (Scribe.mode == LoadSaveMode.Saving)
-        {
-            // We can run the clean-up code during saving.
-            ConsolidateLists();
-        }
 
         Scribe_Collections.Look(ref talesOfImportance, "talesOfImportance", LookMode.Deep);
         Scribe_Values.Look(ref nextUID, "nextUID");
@@ -115,15 +110,6 @@ public class TaleNewsDatabase : UtilityWorldObject
         }
 
         knowledgeTrackerMasterList ??= [];
-    }
-
-    /// <summary>
-    ///     This method is a gateway to let us access the database to "clean it up" before actually saving it.
-    /// </summary>
-    [Obsolete("Conside connecting this to something existing")]
-    private static void ConsolidateLists()
-    {
-        // DumpAllTaleNewsReferences_v1450();
     }
 
     private int GetNextUID()

@@ -7,6 +7,7 @@ public struct NullableType<T>(T initialValue) : IExposable
     where T : struct
 {
     private bool hasValue = true;
+    private T initialValue = initialValue;
 
     public bool HasValue => hasValue;
 
